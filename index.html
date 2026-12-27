@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#315b45">
+<title>La Fabrique à Jouets – Perroquets & Perruches</title>
+<style>
+:root{--green:#315b45;--green2:#e8f0e9;--cream:#fbf8f0;--ink:#243129;--muted:#65736a;--line:#dce4dc;--orange:#d98a48}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:25px 18px 22px;text-align:center}header .bird{font-size:35px}h1{font-size:24px;line-height:1.2;margin:5px 0}header p{margin:7px 0 0;color:#e5eee7;font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--green);border-radius:20px;padding:9px 13px;font-weight:650}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}
+main{max-width:760px;margin:auto;padding:18px 14px 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 15px;box-shadow:0 2px 8px #24312908}
+h2{font-size:21px;margin:0 0 8px;color:var(--green)}h3{font-size:16px;margin:16px 0 8px}.muted{color:var(--muted);font-size:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.action{background:var(--green2);border-radius:13px;padding:14px;text-align:left;color:var(--green);font-weight:700;border:1px solid var(--line);min-height:84px}
+.action span{display:block;font-size:25px;margin-bottom:4px}
+button,input,textarea,select{font:inherit}input[type=text],textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd6cc;border-radius:10px;background:white;color:var(--ink);margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700}.secondary{background:white;color:var(--green);border:1px solid var(--green);border-radius:10px;padding:10px 14px;font-weight:650}
+.gridchecks{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.check{display:flex;align-items:flex-start;gap:8px;padding:8px 7px;border:1px solid var(--line);border-radius:9px;font-size:14px}.check input{margin-top:4px;accent-color:var(--green)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}summary{font-weight:650;color:var(--green);cursor:pointer}
+.toy{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.toy:last-child{border:0}.toyicon{width:58px;height:58px;border-radius:12px;background:var(--green2);display:grid;place-items:center;font-size:27px;flex-shrink:0}.toy strong{display:block}.tag{display:inline-block;background:#f1f4ef;border-radius:20px;padding:3px 8px;font-size:12px;color:var(--muted);margin:3px 3px 0 0}
+.notice{background:#fff7e9;border:1px solid #f0dfc4;border-radius:12px;padding:12px;font-size:13px;color:#614b2d;margin:12px 0}
+.hidden{display:none}.small{font-size:12px;color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(min-width:600px){main{padding-top:25px}.actions{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="bird">🦜</div><h1>La Fabrique à Jouets</h1><p>Perroquets & Perruches · Des idées à fabriquer et à partager</p></header>
+<nav aria-label="Navigation">
+<button class="active" data-page="home">Accueil</button><button data-page="library">Les jouets</button><button data-page="materials">Mon matériel</button><button data-page="submit">Proposer une création</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <div class="panel"><h2>Bienvenue !</h2><p>Bienvenue dans la Fabrique à Jouets. Découvre des idées de jouets, retrouve celles que tu peux fabriquer avec ton matériel et partage tes créations avec la communauté.</p>
+ <div class="actions">
+  <button class="action" data-go="library"><span>🧸</span>Voir les jouets</button>
+  <button class="action" data-go="materials"><span>🧰</span>Mon matériel</button>
+  <button class="action" data-go="submit"><span>📷</span>Proposer une création</button>
+  <button class="action" data-go="library"><span>🔎</span>Rechercher une idée</button>
+ </div></div>
+ <div class="panel"><h2>Un espace de partage</h2><p class="muted">Les créations proposées seront vérifiées avant leur publication. Tu peux consulter le site sans créer de compte.</p></div>
+</section>
+<section id="library" class="page hidden">
+ <div class="panel"><h2>Bibliothèque des jouets</h2><p class="muted">La bibliothèque se remplira avec les créations validées.</p><label for="search">Rechercher un jouet</label><input id="search" type="text" placeholder="Nom, matériau, outil…"><div id="toylist"><div class="toy"><div class="toyicon">🪵</div><div><strong>Les premières créations arrivent bientôt</strong><span class="muted">Les jouets seront ajoutés après validation de leurs fiches.</span></div></div></div></div>
+</section>
+<section id="materials" class="page hidden">
+ <div class="panel"><h2>Mon matériel</h2><p class="muted">Coche ce que tu as sous la main. Cette première maquette ne sauvegarde pas encore ta sélection.</p>
+ <h3>Matériaux courants</h3><div class="gridchecks" id="commonMaterials"></div>
+ <details><summary>Matériaux complémentaires</summary><div class="gridchecks" id="extraMaterials"></div><label for="newMaterial">Ajouter un matériau à ma liste</label><input id="newMaterial" type="text" placeholder="Nom du matériau"><button class="secondary" id="addMaterial">+ Ajouter</button></details>
+ <h3>Outils</h3><div class="gridchecks" id="tools"></div>
+ <label for="newTool">Ajouter un outil à ma liste</label><input id="newTool" type="text" placeholder="Nom de l’outil"><button class="secondary" id="addTool">+ Ajouter</button>
+ <div class="notice">Les matériaux naturels, recyclés ou végétaux ne sont pas automatiquement sans danger. Vérifie leur composition, leur état et leur adaptation à ton oiseau.</div>
+ </div>
+</section>
+<section id="submit" class="page hidden">
+ <div class="panel"><h2>Proposer une création</h2><p class="muted">Les propositions seront examinées avant d'apparaître dans la bibliothèque.</p>
+ <form id="proposal">
+ <label for="toyname">Nom du jouet *</label><input id="toyname" type="text" required placeholder="Ex. : Baguette garnie">
+ <label for="creator">Nom ou signature (facultatif)</label><input id="creator" type="text" placeholder="Tu peux rester anonyme">
+ <label for="photo">Photo principale *</label><input id="photo" type="file" accept="image/*" required>
+ <label for="materialsUsed">Matériaux utilisés *</label><textarea id="materialsUsed" required placeholder="Indique les matériaux utilisés…"></textarea>
+ <label for="toolsUsed">Outils nécessaires *</label><textarea id="toolsUsed" required placeholder="Indique les outils, ou écris « Aucun outil »…"></textarea>
+ <label for="steps">Étapes de fabrication (facultatif)</label><textarea id="steps" placeholder="Décris les étapes si tu le souhaites…"></textarea>
+ <label class="check"><input type="checkbox" required> Je comprends que chaque personne doit vérifier la sécurité des matériaux et du jouet pour son propre oiseau.</label>
+ <p class="small">Maquette : le formulaire ne transmet pas encore les données. La connexion à la base de données et la protection anti-robot seront ajoutées avant l'ouverture publique.</p>
+ <button class="primary" type="submit">Vérifier ma proposition</button>
+ </form><p id="formmsg" class="muted" role="status"></p></div>
+</section>
+<div class="notice">Important : la validation d'une création sur le site ne constitue pas une certification de sécurité. Surveille ton oiseau et inspecte régulièrement ses jouets.</div>
+</main>
+<footer>La Fabrique à Jouets – Perroquets & Perruches</footer>
+<script>
+const common=["Carton","Papier kraft","Papier blanc","Papier couleur","Rouleaux en carton","Bois naturel","Bâtonnets en bois","Baguettes chinoises","Perles en bois","Corde en coton","Ficelle naturelle","Liège","Bouchons de liège","Bouchons en plastique","Pinces à linge en bois","Boîtes en carton","Bois de cagette","Tissu en coton","Feuilles de papier","Branches naturelles"];
+const extra=["Osier","Rotin","Jonc","Fibres de palmier","Fibres végétales","Pommes de pin","Coquilles de noix","Perles acryliques","Cuir végétal","Cordage en chanvre","Bois spécifique"];
+const baseTools=["Ciseaux","Cutter","Perceuse","Pince","Pince coupante","Tournevis","Règle","Poinçon","Pistolet à colle","Aucun outil"];
+function checks(id,items){document.getElementById(id).innerHTML=items.map((x,i)=>`<label class="check"><input type="checkbox" value="${x.replaceAll('"','&quot;')}"><span>${x}</span></label>`).join("")}
+checks("commonMaterials",common);checks("extraMaterials",extra);checks("tools",baseTools);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})}
+function addCheck(id,inputId){const el=document.getElementById(inputId),v=el.value.trim();if(!v)return;const wrap=document.getElementById(id);if([...wrap.querySelectorAll("input")].some(x=>x.value.toLowerCase()===v.toLowerCase())){el.value="";return}const label=document.createElement("label");label.className="check";const cb=document.createElement("input");cb.type="checkbox";cb.value=v;cb.checked=true;const span=document.createElement("span");span.textContent=v;label.append(cb,span);wrap.append(label);el.value=""}
+document.getElementById("addMaterial").onclick=()=>addCheck("extraMaterials","newMaterial");
+document.getElementById("addTool").onclick=()=>addCheck("tools","newTool");
+document.getElementById("proposal").addEventListener("submit",e=>{e.preventDefault();document.getElementById("formmsg").textContent="Merci ! Le formulaire est prêt à être connecté. Aucune donnée n'a été envoyée dans cette maquette.";});
+document.getElementById("search").addEventListener("input",()=>{document.getElementById("toylist").innerHTML='<div class="toy"><div class="toyicon">🔎</div><div><strong>La bibliothèque sera bientôt alimentée</strong><span class="muted">La recherche sera active lorsque les fiches de jouets seront ajoutées.</span></div></div>'});
+</script>
+</body></html>
