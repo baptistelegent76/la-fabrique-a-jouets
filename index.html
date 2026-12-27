@@ -1,924 +1,384 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#315b45">
-
 <title>La Fabrique à Jouets – Perroquets & Perruches</title>
-
 <style>
 :root {
-  --green: #315b45;
-  --green-light: #e8f0e9;
-  --cream: #fbf8f0;
-  --ink: #243129;
-  --muted: #65736a;
-  --line: #dce4dc;
-  --orange: #d98a48;
+  --green:#315d3b; --light:#f5f1e5; --orange:#e98a36;
+  --dark:#26352a; --white:#fff;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--dark);line-height:1.5}
+header{background:#315d3b;color:white;text-align:center;padding:24px 15px}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}
+header p{margin:5px 0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#24482e}
+nav button{background:transparent;color:white;border:1px solid #ffffff70;padding:10px 14px;border-radius:20px}
+button{cursor:pointer;font-size:15px}
+main{max-width:950px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #0000000c}
+h2{color:var(--green)}
+h3{margin-bottom:8px}
+.btn{background:var(--orange);color:#241b10;border:0;border-radius:12px;padding:12px 17px;font-weight:bold}
+.btn.green{background:var(--green);color:white}
+.btn.secondary{background:#e8eee7;color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+label{display:block;margin:10px 0 5px;font-weight:bold}
+input[type=text],textarea,select{
+ width:100%;padding:12px;border:1px solid #c9cfc5;
+ border-radius:9px;font:inherit;background:white
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-/* IMAGE D'ACCUEIL ET ZONES CLIQUABLES */
-
-.home-art {
-  position: relative;
-  width: 100%;
-  max-width: 1184px;
-  margin: 0 auto;
-  line-height: 0;
-}
-
-.home-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hotspot {
-  position: absolute;
-  display: block;
-  z-index: 5;
-  background: transparent;
-  border: 0;
-  border-radius: 12px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Menu dessiné en haut de l'image */
-
-.hotspot-home {
-  left: 29.1%;
-  top: 1.1%;
-  width: 8.8%;
-  height: 3.8%;
-}
-
-.hotspot-library-top {
-  left: 39.1%;
-  top: 1.1%;
-  width: 10%;
-  height: 3.8%;
-}
-
-.hotspot-materials-top {
-  left: 49.5%;
-  top: 1.1%;
-  width: 12%;
-  height: 3.8%;
-}
-
-.hotspot-submit-top {
-  left: 62.3%;
-  top: 1.1%;
-  width: 14.3%;
-  height: 3.8%;
-}
-
-.hotspot-moderation-top {
-  left: 77.5%;
-  top: 1.1%;
-  width: 14.3%;
-  height: 3.8%;
-}
-
-.hotspot-search {
-  left: 93.5%;
-  top: 1%;
-  width: 5.5%;
-  height: 4.1%;
-}
-
-/* Grand bouton orange */
-
-.hotspot-explore {
-  left: 13.2%;
-  top: 27.5%;
-  width: 25.5%;
-  height: 4.7%;
-}
-
-/* Les quatre grandes cartes */
-
-.hotspot-library-card {
-  left: 1.8%;
-  top: 34.7%;
-  width: 23%;
-  height: 11.2%;
-}
-
-.hotspot-materials-card {
-  left: 25.7%;
-  top: 34.7%;
-  width: 23.7%;
-  height: 11.2%;
-}
-
-.hotspot-submit-card {
-  left: 50.1%;
-  top: 34.7%;
-  width: 24.7%;
-  height: 11.2%;
-}
-
-.hotspot-moderation-card {
-  left: 75.5%;
-  top: 34.7%;
-  width: 23.3%;
-  height: 11.2%;
-}
-
-/* Les cinq cartes de jouets */
-
-.hotspot-toy-1 {
-  left: 1.5%;
-  top: 51.2%;
-  width: 13.3%;
-  height: 16.8%;
-}
-
-.hotspot-toy-2 {
-  left: 15%;
-  top: 51.2%;
-  width: 13.5%;
-  height: 16.8%;
-}
-
-.hotspot-toy-3 {
-  left: 29.5%;
-  top: 51.2%;
-  width: 13.2%;
-  height: 16.8%;
-}
-
-.hotspot-toy-4 {
-  left: 43.2%;
-  top: 51.2%;
-  width: 13.4%;
-  height: 16.8%;
-}
-
-.hotspot-toy-5 {
-  left: 57%;
-  top: 51.2%;
-  width: 13.5%;
-  height: 16.8%;
-}
-
-/* Bouton vert de la zone de partage */
-
-.hotspot-share {
-  left: 73.2%;
-  top: 61.5%;
-  width: 18.5%;
-  height: 4.2%;
-}
-
-.hotspot:focus-visible {
-  outline: 3px solid #e58b43;
-  outline-offset: -3px;
-}
-
-/* NAVIGATION DES AUTRES PAGES */
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  background: white;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav button {
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--green);
-  border-radius: 20px;
-  padding: 9px 13px;
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-nav button.active {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
-}
-
-/* CONTENU DES RUBRIQUES */
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px 14px 50px;
-}
-
-.panel {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #24312908;
-}
-
-h1, h2, h3 {
-  color: var(--green);
-}
-
-h2 {
-  font-size: 22px;
-  margin: 0 0 10px;
-}
-
-h3 {
-  font-size: 17px;
-  margin: 18px 0 8px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.action {
-  background: var(--green-light);
-  border-radius: 13px;
-  padding: 14px;
-  text-align: left;
-  color: var(--green);
-  font-weight: 700;
-  border: 1px solid var(--line);
-  min-height: 84px;
-  cursor: pointer;
-}
-
-.action span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 4px;
-}
-
-button, input, textarea, select {
-  font: inherit;
-}
-
-input[type="text"], textarea, select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #cbd6cc;
-  border-radius: 10px;
-  background: white;
-  color: var(--ink);
-  margin: 5px 0 12px;
-}
-
-input[type="file"] {
-  display: block;
-  max-width: 100%;
-  margin: 8px 0 15px;
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.primary {
-  background: var(--green);
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.secondary {
-  background: white;
-  color: var(--green);
-  border: 1px solid var(--green);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.gridchecks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px 10px;
-}
-
-.check {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 7px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-.check input {
-  margin-top: 4px;
-  accent-color: var(--green);
-}
-
-details {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px;
-  margin: 10px 0;
-}
-
-summary {
-  font-weight: 650;
-  color: var(--green);
-  cursor: pointer;
-}
-
-.toy {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.toy:last-child {
-  border: 0;
-}
-
-.toyicon {
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  background: var(--green-light);
-  display: grid;
-  place-items: center;
-  font-size: 27px;
-  flex-shrink: 0;
-}
-
-.toy strong {
-  display: block;
-}
-
-.notice {
-  background: #fff7e9;
-  border: 1px solid #f0dfc4;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 13px;
-  color: #614b2d;
-  margin: 12px 0;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.small {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-@media (min-width: 700px) {
-  main {
-    padding-top: 28px;
-  }
-
-  .actions {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 420px) {
-  nav {
-    gap: 5px;
-    padding: 8px 5px;
-  }
-
-  nav button {
-    font-size: 12px;
-    padding: 8px 9px;
-  }
-
-  .panel {
-    padding: 14px;
-  }
-
-  .gridchecks {
-    grid-template-columns: 1fr;
-  }
-}
+textarea{min-height:100px;resize:vertical}
+.checkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}
+.check{display:flex;align-items:center;gap:9px;background:#f4f6f1;padding:9px;border-radius:9px;font-weight:normal;margin:0}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0}
+.photo-preview{width:100%;max-height:300px;object-fit:contain;background:#f1f1ed;border-radius:12px;margin-top:10px}
+.notice{padding:12px;border-radius:10px;background:#fff2d9;margin:12px 0}
+.success{background:#e5f3e5;padding:14px;border-radius:10px}
+.error{background:#ffe5e2;padding:14px;border-radius:10px}
+.small{font-size:13px;color:#667066}
+footer{text-align:center;padding:25px;background:#24482e;color:white;margin-top:35px}
+.hero-image{width:100%;height:auto;display:block;border-radius:14px}
+.hotspots{position:relative}
+.hotspot{position:absolute;border:2px solid #ffffff00;background:#ffffff00;border-radius:12px}
+.hotspot:focus{border-color:orange;background:#ffffff30}
+.status{font-weight:bold;color:#8b5a12}
+@media(min-width:700px){main{padding:28px}.card{padding:25px}}
 </style>
 </head>
-
 <body>
 
-<!-- ACCUEIL : L'ILLUSTRATION EST LE MENU CLIQUABLE -->
+<header>
+  <h1>🦜 La Fabrique à Jouets</h1>
+  <p>Perroquets & Perruches</p>
+  <p>Des idées à fabriquer et à partager</p>
+</header>
 
-<section id="home" class="page">
-  <div class="home-art">
-
-    <img
-      src="./La%20Fabrique%20a%CC%80%20Jouets%20des%20Perroquets.png"
-      alt="La Fabrique à Jouets des Perroquets et Perruches"
-    >
-
-    <!-- Menu du haut de l'illustration -->
-
-    <button class="hotspot hotspot-home"
-      data-go="home" aria-label="Accueil"></button>
-
-    <button class="hotspot hotspot-library-top"
-      data-go="library" aria-label="Bibliothèque"></button>
-
-    <button class="hotspot hotspot-materials-top"
-      data-go="materials" aria-label="Matériel et outils"></button>
-
-    <button class="hotspot hotspot-submit-top"
-      data-go="submit" aria-label="Proposer une création"></button>
-
-    <button class="hotspot hotspot-moderation-top"
-      data-go="moderation" aria-label="Espace modération"></button>
-
-    <button class="hotspot hotspot-search"
-      data-go="search" aria-label="Rechercher un jouet"></button>
-
-    <!-- Bouton orange -->
-
-    <button class="hotspot hotspot-explore"
-      data-go="library" aria-label="Explorer la bibliothèque"></button>
-
-    <!-- Les quatre grandes cartes -->
-
-    <button class="hotspot hotspot-library-card"
-      data-go="library" aria-label="Bibliothèque de jouets"></button>
-
-    <button class="hotspot hotspot-materials-card"
-      data-go="materials" aria-label="Matériel et outils"></button>
-
-    <button class="hotspot hotspot-submit-card"
-      data-go="submit" aria-label="Proposer une création"></button>
-
-    <button class="hotspot hotspot-moderation-card"
-      data-go="moderation" aria-label="Espace modération"></button>
-
-    <!-- Les cinq catégories de jouets -->
-
-    <button class="hotspot hotspot-toy-1"
-      data-go="library" aria-label="Jouets à suspendre"></button>
-
-    <button class="hotspot hotspot-toy-2"
-      data-go="library" aria-label="Jeux à détruire"></button>
-
-    <button class="hotspot hotspot-toy-3"
-      data-go="library" aria-label="Jouets à mâcher"></button>
-
-    <button class="hotspot hotspot-toy-4"
-      data-go="library" aria-label="Parcours et échelles"></button>
-
-    <button class="hotspot hotspot-toy-5"
-      data-go="library" aria-label="Jouets naturels"></button>
-
-    <!-- Bouton vert de partage -->
-
-    <button class="hotspot hotspot-share"
-      data-go="submit" aria-label="Proposer une création"></button>
-
-  </div>
-</section>
-
-<!-- NAVIGATION DES RUBRIQUES -->
-
-<nav id="pageNav" class="hidden" aria-label="Navigation">
-  <button data-go="home">Accueil</button>
-  <button data-go="library">Les jouets</button>
-  <button data-go="materials">Mon matériel</button>
-  <button data-go="submit">Proposer une création</button>
+<nav>
+  <button onclick="showPage('accueil')">Accueil</button>
+  <button onclick="showPage('jouets')">Les jouets</button>
+  <button onclick="showPage('materiel')">Mon matériel</button>
+  <button onclick="showPage('proposer')">Proposer une création</button>
 </nav>
 
 <main>
 
-<!-- BIBLIOTHÈQUE -->
-
-<section id="library" class="page hidden">
-  <div class="panel">
-    <h2>Bibliothèque des jouets</h2>
-
-    <p class="muted">
-      La bibliothèque se remplira avec les créations validées.
-    </p>
-
-    <label for="search">Rechercher un jouet</label>
-
-    <input
-      id="search"
-      type="text"
-      placeholder="Nom, matériau, outil…"
-    >
-
-    <div id="toylist">
-      <div class="toy">
-        <div class="toyicon">🪵</div>
-        <div>
-          <strong>Les premières créations arrivent bientôt</strong>
-          <span class="muted">
-            Les jouets seront ajoutés après validation de leurs fiches.
-          </span>
-        </div>
-      </div>
+<section id="accueil" class="page active">
+  <div class="card">
+    <h2>Bienvenue dans la Fabrique !</h2>
+    <p>Découvre des idées de jouets, retrouve les matériaux dont tu disposes et partage tes créations.</p>
+    <div class="actions">
+      <button class="btn" onclick="showPage('jouets')">Voir les jouets</button>
+      <button class="btn secondary" onclick="showPage('materiel')">Mon matériel</button>
+      <button class="btn green" onclick="showPage('proposer')">Proposer une création</button>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>Un espace de partage</h2>
+    <p>Les créations seront examinées avant leur publication dans la bibliothèque.</p>
+    <p>La consultation du site ne nécessite pas de compte.</p>
   </div>
 </section>
 
-<!-- MATÉRIEL -->
+<section id="jouets" class="page">
+  <div class="card">
+    <h2>Bibliothèque des jouets</h2>
+    <p>Les créations validées apparaîtront ici.</p>
+    <div class="notice">Les premières créations arrivent bientôt !</div>
+  </div>
+</section>
 
-<section id="materials" class="page hidden">
-  <div class="panel">
-
+<section id="materiel" class="page">
+  <div class="card">
     <h2>Mon matériel</h2>
-
-    <p class="muted">
-      Coche ce que tu as sous la main.
-      Cette première maquette ne sauvegarde pas encore ta sélection.
-    </p>
+    <p>Coche ce que tu possèdes. Tu peux aussi ajouter tes propres éléments.</p>
 
     <h3>Matériaux courants</h3>
-    <div class="gridchecks" id="commonMaterials"></div>
+    <div id="inventoryMaterials" class="checkgrid"></div>
 
-    <details>
-      <summary>Matériaux complémentaires</summary>
-
-      <div class="gridchecks" id="extraMaterials"></div>
-
-      <label for="newMaterial">Ajouter un matériau à ma liste</label>
-      <input id="newMaterial" type="text"
-        placeholder="Nom du matériau">
-
-      <button class="secondary" id="addMaterial" type="button">
-        + Ajouter
-      </button>
-    </details>
+    <div class="addrow">
+      <input id="newInventoryMaterial" type="text" placeholder="Ajouter un matériau">
+      <button class="btn" onclick="addInventory('materials','newInventoryMaterial')">Ajouter</button>
+    </div>
 
     <h3>Outils</h3>
-    <div class="gridchecks" id="tools"></div>
+    <div id="inventoryTools" class="checkgrid"></div>
 
-    <label for="newTool">Ajouter un outil à ma liste</label>
-    <input id="newTool" type="text"
-      placeholder="Nom de l’outil">
-
-    <button class="secondary" id="addTool" type="button">
-      + Ajouter
-    </button>
-
-    <div class="notice">
-      Les matériaux naturels, recyclés ou végétaux ne sont pas
-      automatiquement sans danger. Vérifie leur composition,
-      leur état et leur adaptation à ton oiseau.
+    <div class="addrow">
+      <input id="newInventoryTool" type="text" placeholder="Ajouter un outil">
+      <button class="btn" onclick="addInventory('tools','newInventoryTool')">Ajouter</button>
     </div>
 
+    <p class="small">Tes listes personnelles sont conservées sur cet appareil. Elles ne sont pas encore synchronisées avec les autres appareils.</p>
   </div>
 </section>
 
-<!-- PROPOSER UNE CRÉATION -->
-
-<section id="submit" class="page hidden">
-  <div class="panel">
-
+<section id="proposer" class="page">
+  <div class="card">
     <h2>Proposer une création</h2>
+    <p>Complète ta fiche. Les propositions devront être vérifiées avant publication.</p>
 
-    <p class="muted">
-      Les propositions seront examinées avant d'apparaître
-      dans la bibliothèque.
-    </p>
+    <form id="creationForm">
+      <label for="toyName">Nom du jouet *</label>
+      <input id="toyName" type="text" required maxlength="100" placeholder="Ex. : Balançoire gourmande">
 
-    <form id="proposal">
-
-      <label for="toyname">Nom du jouet *</label>
-      <input id="toyname" type="text" required
-        placeholder="Ex. : Baguette garnie">
-
-      <label for="creator">Nom ou signature (facultatif)</label>
-      <input id="creator" type="text"
-        placeholder="Tu peux rester anonyme">
+      <label for="author">Nom ou signature</label>
+      <input id="author" type="text" maxlength="80" placeholder="Ton pseudo (facultatif)">
 
       <label for="photo">Photo principale *</label>
-      <input id="photo" type="file"
-        accept="image/*" required>
+      <input id="photo" type="file" accept="image/*" required>
+      <img id="photoPreview" class="photo-preview" alt="Aperçu de ta photo" hidden>
 
-      <label for="materialsUsed">Matériaux utilisés *</label>
-      <textarea id="materialsUsed" required
-        placeholder="Indique les matériaux utilisés…"></textarea>
+      <h3>Matériaux utilisés *</h3>
+      <p class="small">Coche tous les matériaux présents dans ton jouet.</p>
+      <div id="creationMaterials" class="checkgrid"></div>
+      <div class="addrow">
+        <input id="newCreationMaterial" type="text" placeholder="Un matériau absent de la liste">
+        <button type="button" class="btn" onclick="addToCreation('materials','newCreationMaterial')">Ajouter</button>
+      </div>
 
-      <label for="toolsUsed">Outils nécessaires *</label>
-      <textarea id="toolsUsed" required
-        placeholder="Indique les outils, ou écris « Aucun outil »…"></textarea>
+      <h3>Outils nécessaires *</h3>
+      <p class="small">Si tu n'as utilisé aucun outil, coche « Aucun outil ».</p>
+      <div id="creationTools" class="checkgrid"></div>
+      <div class="addrow">
+        <input id="newCreationTool" type="text" placeholder="Un outil absent de la liste">
+        <button type="button" class="btn" onclick="addToCreation('tools','newCreationTool')">Ajouter</button>
+      </div>
 
-      <label for="steps">Étapes de fabrication (facultatif)</label>
-      <textarea id="steps"
-        placeholder="Décris les étapes si tu le souhaites…"></textarea>
+      <label for="steps">Étapes de fabrication</label>
+      <textarea id="steps" maxlength="3000" placeholder="Décris simplement les étapes dans l'ordre."></textarea>
+
+      <div class="notice">
+        Les matériaux naturels ou recyclés ne sont pas automatiquement sans danger. Vérifie leur composition, leur état et leur adaptation à ton oiseau.
+      </div>
 
       <label class="check">
-        <input type="checkbox" required>
-        <span>
-          Je comprends que chaque personne doit vérifier
-          la sécurité des matériaux et du jouet pour son propre oiseau.
-        </span>
+        <input id="safety" type="checkbox" required>
+        Je comprends que je dois vérifier la sécurité du jouet et surveiller mon oiseau.
       </label>
 
-      <p class="small">
-        Maquette : le formulaire ne transmet pas encore les données.
-        La connexion à la base de données et la protection anti-robot
-        seront ajoutées avant l'ouverture publique.
-      </p>
+      <!-- Champ piège anti-robot : il doit rester vide -->
+      <div style="position:absolute;left:-10000px" aria-hidden="true">
+        <label for="website">Ne pas remplir</label>
+        <input id="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
 
-      <button class="primary" type="submit">
-        Vérifier ma proposition
-      </button>
+      <input id="formStarted" type="hidden">
 
+      <div id="formMessage" aria-live="polite"></div>
+
+      <button class="btn green" type="submit">Vérifier ma proposition</button>
     </form>
-
-    <p id="formmsg" class="muted" role="status"></p>
-
   </div>
 </section>
 
-<!-- ESPACE MODÉRATION -->
-
-<section id="moderation" class="page hidden">
-  <div class="panel">
-
-    <h2>🛡️ Espace modération</h2>
-
-    <p>
-      Cet espace sera réservé à la personne responsable du site
-      et aux modérateurs invités.
-    </p>
-
+<section id="resultat" class="page">
+  <div class="card">
+    <h2>Ta proposition a été préparée !</h2>
     <div class="notice">
-      L'espace de modération sécurisé n'est pas encore disponible.
-      Il sera ajouté lors de la mise en place des comptes et des accès protégés.
+      Ceci est un test local : la fiche n'a pas été envoyée à un serveur et aucun modérateur ne l'a reçue.
     </div>
-
-    <button class="primary" data-go="home" type="button">
-      Retour à l'accueil
-    </button>
-
+    <div id="resultContent"></div>
+    <button class="btn green" onclick="showPage('accueil')">Retour à l'accueil</button>
+    <button class="btn secondary" onclick="showPage('proposer')">Faire une autre proposition</button>
   </div>
 </section>
 
 </main>
 
 <footer>
-  La Fabrique à Jouets – Perroquets & Perruches
+  🦜 La Fabrique à Jouets – Perroquets & Perruches
+  <p>Ensemble, faisons plaisir à nos oiseaux !</p>
 </footer>
 
 <script>
-/* LISTES DE MATÉRIAUX ET D'OUTILS */
-
-const common = [
-  "Carton",
-  "Papier kraft",
-  "Papier blanc",
-  "Papier couleur",
-  "Rouleaux en carton",
-  "Bois naturel",
-  "Bâtonnets en bois",
-  "Baguettes chinoises",
-  "Perles en bois",
-  "Corde en coton",
-  "Ficelle naturelle",
-  "Liège",
-  "Bouchons de liège",
-  "Bouchons en plastique",
-  "Pinces à linge en bois",
-  "Boîtes en carton",
-  "Bois de cagette",
-  "Tissu en coton",
-  "Feuilles de papier",
-  "Branches naturelles"
+const defaultMaterials = [
+"Carton","Papier kraft","Papier blanc","Papier couleur",
+"Rouleaux en carton","Bois naturel","Bâtonnets en bois",
+"Baguettes chinoises","Perles en bois","Corde en coton",
+"Ficelle naturelle","Liège","Bouchons en liège",
+"Bouchons en plastique","Pinces à linge en bois",
+"Boîtes en carton","Bois de cagette","Tissu en coton",
+"Branches naturelles","Osier","Rotin","Fibres végétales",
+"Pommes de pin","Coquilles de noix"
 ];
 
-const extra = [
-  "Osier",
-  "Rotin",
-  "Jonc",
-  "Fibres de palmier",
-  "Fibres végétales",
-  "Pommes de pin",
-  "Coquilles de noix",
-  "Perles acryliques",
-  "Cuir végétal",
-  "Cordage en chanvre",
-  "Bois spécifique"
+const defaultTools = [
+"Ciseaux","Cutter","Perceuse","Pince","Pince coupante",
+"Tournevis","Règle","Poinçon","Pistolet à colle","Aucun outil"
 ];
 
-const baseTools = [
-  "Ciseaux",
-  "Cutter",
-  "Perceuse",
-  "Pince",
-  "Pince coupante",
-  "Tournevis",
-  "Règle",
-  "Poinçon",
-  "Pistolet à colle",
-  "Aucun outil"
-];
+function loadList(key, defaults) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(saved) ? [...new Set([...defaults,...saved])] : [...defaults];
+  } catch(e) { return [...defaults]; }
+}
 
-/* AFFICHAGE DES CASES À COCHER */
+let materials = loadList("fabrique_materials",defaultMaterials);
+let tools = loadList("fabrique_tools",defaultTools);
 
-function checks(id, items) {
-  const container = document.getElementById(id);
-  container.innerHTML = "";
+function saveLists() {
+  localStorage.setItem("fabrique_materials",JSON.stringify(materials));
+  localStorage.setItem("fabrique_tools",JSON.stringify(tools));
+}
 
-  items.forEach(item => {
-    const label = document.createElement("label");
-    label.className = "check";
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById(id);
+  if(page) page.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="materiel" || id==="proposer") renderLists();
+}
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = item;
-
-    const span = document.createElement("span");
-    span.textContent = item;
-
-    label.append(checkbox, span);
-    container.append(label);
+function makeChecks(containerId,items,name,selected=[]) {
+  const box=document.getElementById(containerId);
+  box.innerHTML="";
+  items.forEach(item=>{
+    const label=document.createElement("label");
+    label.className="check";
+    const input=document.createElement("input");
+    input.type="checkbox";
+    input.name=name;
+    input.value=item;
+    input.checked=selected.includes(item);
+    label.append(input,document.createTextNode(item));
+    box.appendChild(label);
   });
 }
 
-checks("commonMaterials", common);
-checks("extraMaterials", extra);
-checks("tools", baseTools);
-
-/* NAVIGATION */
-
-function show(id) {
-  const validPages = [
-    "home",
-    "library",
-    "materials",
-    "submit",
-    "moderation"
-  ];
-
-  if (!validPages.includes(id)) {
-    id = "home";
-  }
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("hidden", page.id !== id);
-  });
-
-  const nav = document.getElementById("pageNav");
-  nav.classList.toggle("hidden", id === "home");
-
-  document.querySelectorAll("#pageNav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.go === id);
-  });
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-  if (id === "library") {
-    const search = document.getElementById("search");
-    if (window.location.hash === "#recherche") {
-      setTimeout(() => search.focus(), 250);
-    }
-  }
+function renderLists() {
+  makeChecks("inventoryMaterials",materials,"inventoryMaterial");
+  makeChecks("inventoryTools",tools,"inventoryTool");
+  makeChecks("creationMaterials",materials,"creationMaterial");
+  makeChecks("creationTools",tools,"creationTool");
 }
 
-/* TOUS LES ÉLÉMENTS CLIQUABLES DE L'ILLUSTRATION */
+function addItem(listName,inputId) {
+  const input=document.getElementById(inputId);
+  const value=input.value.trim();
+  if(!value) return;
+  const list=listName==="materials"?materials:tools;
+  if(list.some(x=>x.toLowerCase()===value.toLowerCase())) {
+    alert("Cet élément existe déjà dans la liste.");
+    return;
+  }
+  list.push(value);
+  saveLists();
+  input.value="";
+  renderLists();
+}
 
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => {
-    const destination = button.dataset.go;
+function addInventory(type,inputId) { addItem(type,inputId); }
+function addToCreation(type,inputId) { addItem(type,inputId); }
 
-    if (destination === "search") {
-      window.location.hash = "recherche";
-      show("library");
-      setTimeout(() => {
-        document.getElementById("search").focus();
-      }, 300);
-      return;
-    }
-
-    window.location.hash = destination;
-    show(destination);
-  });
+document.getElementById("photo").addEventListener("change",function(){
+  const file=this.files[0];
+  const preview=document.getElementById("photoPreview");
+  if(!file){preview.hidden=true;return;}
+  if(!file.type.startsWith("image/")) {
+    alert("Choisis un fichier image.");
+    this.value="";
+    preview.hidden=true;
+    return;
+  }
+  if(file.size>8*1024*1024) {
+    alert("La photo doit faire moins de 8 Mo.");
+    this.value="";
+    preview.hidden=true;
+    return;
+  }
+  preview.src=URL.createObjectURL(file);
+  preview.hidden=false;
 });
 
-/* AJOUT PERSONNEL DE MATÉRIAUX ET D'OUTILS */
+document.getElementById("formStarted").value=Date.now();
 
-function addCheck(containerId, inputId) {
-  const input = document.getElementById(inputId);
-  const value = input.value.trim();
+document.getElementById("creationForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const message=document.getElementById("formMessage");
+  message.innerHTML="";
 
-  if (!value) return;
-
-  const container = document.getElementById(containerId);
-
-  const alreadyExists = [
-    ...container.querySelectorAll("input")
-  ].some(item => item.value.toLowerCase() === value.toLowerCase());
-
-  if (alreadyExists) {
-    input.value = "";
+  // Pré-contrôles du navigateur : ce n'est pas une protection serveur.
+  if(document.getElementById("website").value.trim()!=="") {
+    message.innerHTML='<div class="error">La proposition n’a pas été acceptée par le contrôle automatique.</div>';
     return;
   }
 
-  const label = document.createElement("label");
-  label.className = "check";
+  const elapsed=Date.now()-Number(document.getElementById("formStarted").value);
+  if(elapsed<2500) {
+    message.innerHTML='<div class="error">Merci de vérifier ta fiche avant de l’envoyer.</div>';
+    return;
+  }
 
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.value = value;
-  checkbox.checked = true;
+  const selectedMaterials=[...document.querySelectorAll('[name="creationMaterial"]:checked')].map(x=>x.value);
+  const selectedTools=[...document.querySelectorAll('[name="creationTool"]:checked')].map(x=>x.value);
 
-  const span = document.createElement("span");
-  span.textContent = value;
+  if(selectedMaterials.length===0) {
+    message.innerHTML='<div class="error">Choisis au moins un matériau.</div>';
+    return;
+  }
+  if(selectedTools.length===0) {
+    message.innerHTML='<div class="error">Choisis un outil ou coche « Aucun outil ».</div>';
+    return;
+  }
+  if(selectedTools.includes("Aucun outil") && selectedTools.length>1) {
+    message.innerHTML='<div class="error">Choisis « Aucun outil » seul, ou sélectionne les outils utilisés.</div>';
+    return;
+  }
 
-  label.append(checkbox, span);
-  container.append(label);
+  const photo=document.getElementById("photo").files[0];
+  if(!photo) {
+    message.innerHTML='<div class="error">Ajoute une photo principale.</div>';
+    return;
+  }
 
-  input.value = "";
-}
+  const name=document.getElementById("toyName").value.trim();
+  const author=document.getElementById("author").value.trim()||"Non renseigné";
+  const steps=document.getElementById("steps").value.trim()||"Aucune étape renseignée";
 
-document.getElementById("addMaterial").addEventListener("click", () => {
-  addCheck("extraMaterials", "newMaterial");
+  const result=document.getElementById("resultContent");
+  result.innerHTML="";
+  const title=document.createElement("h3");
+  title.textContent=name;
+  result.appendChild(title);
+
+  const img=document.createElement("img");
+  img.className="photo-preview";
+  img.alt="Photo de la création";
+  img.src=URL.createObjectURL(photo);
+  result.appendChild(img);
+
+  function addText(label,value) {
+    const p=document.createElement("p");
+    const strong=document.createElement("strong");
+    strong.textContent=label+" : ";
+    p.append(strong,document.createTextNode(value));
+    result.appendChild(p);
+  }
+
+  addText("Créateur",author);
+  addText("Matériaux",selectedMaterials.join(", "));
+  addText("Outils",selectedTools.join(", "));
+  addText("Étapes",steps);
+
+  const status=document.createElement("div");
+  status.className="success";
+  status.textContent="Pré-contrôle du formulaire réussi. La fiche reste sur cet appareil et attendrait une vérification humaine après connexion au serveur.";
+  result.appendChild(status);
+
+  showPage("resultat");
 });
 
-document.getElementById("addTool").addEventListener("click", () => {
-  addCheck("tools", "newTool");
-});
-
-/* FORMULAIRE DE PROPOSITION : MAQUETTE */
-
-document.getElementById("proposal").addEventListener("submit", event => {
-  event.preventDefault();
-
-  document.getElementById("formmsg").textContent =
-    "Merci ! Le formulaire est prêt à être connecté. Aucune donnée n'a été envoyée dans cette maquette.";
-});
-
-/* RECHERCHE : EN ATTENTE DE LA BIBLIOTHÈQUE */
-
-document.getElementById("search").addEventListener("input", () => {
-  document.getElementById("toylist").innerHTML = `
-    <div class="toy">
-      <div class="toyicon">🔎</div>
-      <div>
-        <strong>La bibliothèque sera bientôt alimentée</strong>
-        <span class="muted">
-          La recherche sera active lorsque les fiches de jouets seront ajoutées.
-        </span>
-      </div>
-    </div>
-  `;
-});
+renderLists();
 </script>
-
 </body>
 </html>
